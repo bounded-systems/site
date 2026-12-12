@@ -43,7 +43,7 @@
     "an-array-of-english-words": "^2.0.0",
     "axe-core": "^4.10.0",
     "playwright": "^1.62.1",
-    "wrangler": "^4",
+    "wrangler": "^4.173.1",
     "write-good": "^1.0.8"
   },
   "overrides": {
