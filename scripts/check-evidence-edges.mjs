@@ -55,7 +55,7 @@ const known = await claimIds();
 if (!known.size) fail(`${claimsFile}: no claims found — the graph is empty or misshapen`);
 
 const posts = (await readdir(postsDir)).filter((f) => f.endsWith(".md")).sort();
-if (!posts.length) fail(`${postsDir}: no posts found`);
+if (!posts.length) console.log(`note: ${postsDir}: no published posts (drafts live in blog/drafts/)`);
 
 let edgeCount = 0;
 for (const name of posts) {
