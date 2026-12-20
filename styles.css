@@ -88,6 +88,15 @@ em { font-style: normal; color: var(--bnd-color-forest); }   /* stress emphasis,
    distinct labelled <nav> in the accessibility tree. */
 .nav__links > nav { display: contents; }
 .nav__sep { width: 1px; align-self: center; height: 18px; background: var(--bnd-color-line); }
+/* Inline marks (↗ → ✓ ✗) as SVG strokes, not text glyphs: a glyph renders in
+   whatever font has it and reads as emoji to tools and readers alike. Each <svg>
+   keeps the glyph as its aria-label, so assistive tech and the markdown
+   projection hear exactly what they heard before. Sized to the surrounding
+   type token (1em of the line it sits in) and drawn in currentColor. */
+.icon {
+  display: inline-block; flex: none; width: 1em; height: 1em; vertical-align: -0.125em;
+  fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+}
 /* visually hidden, still announced by assistive tech — used to spell out
    "external" / "opens email" cues that the ↗ glyph only hints at visually. */
 .u-sr-only {
