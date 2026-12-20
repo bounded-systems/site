@@ -52,7 +52,7 @@ Every claim in [the registry](/conformance#claims) is graded against the running
 
 ### Verify this site yourself.
 
-Each deploy is keyless-signed and recorded in a public log — [provenance.json](/provenance.json), [Rekor](https://docs.sigstore.dev/rekor/overview/), and [this build's entry](/rekor). That proves who built it and that it's intact. It does not prove the build was authorized — authorization is the other axis, and it's what the checkpoint above exists for. More: [provenance is not legitimacy](blog/provenance-is-not-legitimacy.html).
+Each deploy is keyless-signed and recorded in a public log — [provenance.json](/provenance.json), [Rekor](https://docs.sigstore.dev/rekor/overview/), and [this build's entry](/rekor). That proves who built it and that it's intact. It does not prove the build was authorized — authorization is the other axis, and it's what the checkpoint above exists for.
 
 ### The package map.
 
@@ -60,7 +60,7 @@ Every capability is a typed node; the graph is generated from the packages and f
 
 ### Writing.
 
-[Trust lives outside the page](blog/trust-lives-outside-the-page.html).
+[/blog](/blog/).
 
 ## Who
 
