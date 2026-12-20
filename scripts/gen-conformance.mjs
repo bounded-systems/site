@@ -51,16 +51,18 @@ const evContract = (await exists(join(root, "data", "conformance-evidence.json")
 // ai-readability is the one criterion this render can assert directly: llms.txt is
 // copied into dist/ by build.mjs, and gen-blog.mjs writes a Markdown sibling next to
 // every rendered post. Self-check both against the built dist/ so the assertion is
-// about THESE bytes, not a hand-edited claim.
+// about THESE bytes, not a hand-edited claim. With zero published posts there is
+// nothing to self-check, so the fact is omitted and the criterion reads
+// `not-assessed`: an empty blog is neither met nor unmet.
 const blogFiles = (await exists(join(dist, "blog")))
   ? (await readdir(join(dist, "blog"))).filter((f) => f.endsWith(".html") && f !== "index.html")
   : [];
 const mdSiblingsOk = blogFiles.length > 0 &&
   (await Promise.all(blogFiles.map((f) => exists(join(dist, "blog", f.replace(/\.html$/, ".md")))))).every(Boolean);
 const llmsTxtOk = await exists(join(dist, "llms.txt"));
-const buildFacts = {
-  aiReadability: { llmsTxtPresent: llmsTxtOk, linksResolve: mdSiblingsOk, markdownSiblings: mdSiblingsOk },
-};
+const buildFacts = blogFiles.length > 0
+  ? { aiReadability: { llmsTxtPresent: llmsTxtOk, linksResolve: mdSiblingsOk, markdownSiblings: mdSiblingsOk } }
+  : {};
 
 const confEvidence = { ...(evContract.evidence ?? {}), ...buildFacts };
 const confLoneFindings = Array.isArray(evContract.loneFindings) ? evContract.loneFindings : null;
