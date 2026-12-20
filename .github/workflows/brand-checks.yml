@@ -37,6 +37,12 @@ jobs:
         run: node scripts/emit-catalog.mjs --check
       - name: Build dist/
         run: node build.mjs
+      - name: ja coverage (warns only; never fails)
+        # Japanese is the first locale because a string that was not translated is easy
+        # to see: it is still in roman characters, or it is the English unchanged.
+        # bounded.tools has no ja build yet, so the English tree is passed as both trees
+        # and the warnings list the whole gap. The ja preview build follows bdelanghe/site.
+        run: node scripts/check-locale-coverage.mjs --locale ja dist dist
       - name: Meta + agent-readiness
         run: node brand/tools/meta.mjs --check dist
       - name: Content tokens (schema + Gherkin + lint)
