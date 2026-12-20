@@ -101,7 +101,7 @@
           <span class="tag">auth</span>
         </div>
         <p class="node__desc">Service-credential resolver (GitHub, Notion) through a single sanctioned access point</p>
-        <p class="node__uses">uses &rarr; env</p>
+        <p class="node__uses">uses <svg class="icon" role="img" aria-label="→" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg> env</p>
       </div>
       <div class="node">
         <div class="node__head">
@@ -111,7 +111,7 @@
           <span class="tag">beads/tasks</span>
         </div>
         <p class="node__desc">Typed interface to the beads CLI with policy enforcement and short-ID guards</p>
-        <p class="node__uses">uses &rarr; env, policy, proc</p>
+        <p class="node__uses">uses <svg class="icon" role="img" aria-label="→" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg> env, policy, proc</p>
       </div>
       <div class="node">
         <div class="node__head">
@@ -148,7 +148,7 @@
           <span class="tag">github</span>
         </div>
         <p class="node__desc">GitHub CLI wrapper with policy enforcement, rate-limit gating, and budget audit logging</p>
-        <p class="node__uses">uses &rarr; env, github-budget, policy, proc</p>
+        <p class="node__uses">uses <svg class="icon" role="img" aria-label="→" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg> env, github-budget, policy, proc</p>
       </div>
       <div class="node">
         <div class="node__head">
@@ -158,7 +158,7 @@
           <span class="tag">git</span>
         </div>
         <p class="node__desc">Git CLI wrapper with policy enforcement and stale-lock recovery</p>
-        <p class="node__uses">uses &rarr; env, fs, policy, proc</p>
+        <p class="node__uses">uses <svg class="icon" role="img" aria-label="→" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg> env, fs, policy, proc</p>
       </div>
       <div class="node">
         <div class="node__head">
@@ -168,7 +168,7 @@
           <span class="tag">github/rate-limit</span>
         </div>
         <p class="node__desc">Rate-limit-aware gh wrapper with bucket classification, pre-call gating, and audit trail</p>
-        <p class="node__uses">uses &rarr; audit-context, env, proc</p>
+        <p class="node__uses">uses <svg class="icon" role="img" aria-label="→" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg> audit-context, env, proc</p>
       </div>
       <div class="node">
         <div class="node__head">
@@ -178,7 +178,7 @@
           <span class="tag">host-info</span>
         </div>
         <p class="node__desc">The one sanctioned reader of host/OS ambient state (home dir, temp dir, hostname), routing ambient authority through capability imports</p>
-        <p class="node__uses">uses &rarr; env</p>
+        <p class="node__uses">uses <svg class="icon" role="img" aria-label="→" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg> env</p>
       </div>
       <div class="node">
         <div class="node__head">
@@ -188,7 +188,7 @@
           <span class="tag">process/spawn</span>
         </div>
         <p class="node__desc">The one allowed subprocess spawn point, routing external-tool invocations through a capability</p>
-        <p class="node__uses">uses &rarr; env, policy</p>
+        <p class="node__uses">uses <svg class="icon" role="img" aria-label="→" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg> env, policy</p>
       </div>
       <div class="node">
         <div class="node__head">
@@ -198,7 +198,7 @@
           <span class="tag">repo/fs</span>
         </div>
         <p class="node__desc">Repo-root resolution capability: lazy git-based runtime root plus the eager .git-marker walk for build/codegen, the one sanctioned root-resolution point</p>
-        <p class="node__uses">uses &rarr; proc</p>
+        <p class="node__uses">uses <svg class="icon" role="img" aria-label="→" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg> proc</p>
       </div>
       <div class="node">
         <div class="node__head">
@@ -208,7 +208,7 @@
           <span class="tag">external-read</span>
         </div>
         <p class="node__desc">Content-addressed surface reads (file/grep/files) with anchored-chain provenance</p>
-        <p class="node__uses">uses &rarr; anchored-chain, anchored-chain-sqlite, cas</p>
+        <p class="node__uses">uses <svg class="icon" role="img" aria-label="→" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg> anchored-chain, anchored-chain-sqlite, cas</p>
       </div>
       <div class="node">
         <div class="node__head">
@@ -218,7 +218,7 @@
           <span class="tag">slack/external</span>
         </div>
         <p class="node__desc">Policy-gated, provenance-tracked Slack read surface: bounded read ops behind a swappable transport port, with keymaker-minted scoped credentials</p>
-        <p class="node__uses">uses &rarr; anchored-chain, anchored-chain-sqlite, cas, policy</p>
+        <p class="node__uses">uses <svg class="icon" role="img" aria-label="→" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg> anchored-chain, anchored-chain-sqlite, cas, policy</p>
       </div>
       <div class="node">
         <div class="node__head">
@@ -246,7 +246,7 @@
           <span class="tag">surfaces</span>
         </div>
         <p class="node__desc">Type ontology for work-unit change-detection across GH/branch/worktree/tmux/beads</p>
-        <p class="node__uses">uses &rarr; disposition</p>
+        <p class="node__uses">uses <svg class="icon" role="img" aria-label="→" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg> disposition</p>
       </div>
       <div class="node">
         <div class="node__head">
@@ -285,7 +285,7 @@
           <span class="tag">provenance</span>
         </div>
         <p class="node__desc">Derivation chain with contract validation, signing, lineage tracking, and invalidation</p>
-        <p class="node__uses">uses &rarr; cas</p>
+        <p class="node__uses">uses <svg class="icon" role="img" aria-label="→" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg> cas</p>
       </div>
       <div class="node">
         <div class="node__head">
@@ -295,7 +295,7 @@
           <span class="tag">provenance/persistence</span>
         </div>
         <p class="node__desc">SQLite/Drizzle-backed implementation of the anchored-chain stores</p>
-        <p class="node__uses">uses &rarr; anchored-chain, cas</p>
+        <p class="node__uses">uses <svg class="icon" role="img" aria-label="→" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg> anchored-chain, cas</p>
       </div>
       <div class="node">
         <div class="node__head">

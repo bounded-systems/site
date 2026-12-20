@@ -46,7 +46,7 @@ const nav = JSON.parse(await readFile(join(root, "data", "nav.jsonld"), "utf8"))
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const renderSite = (items) => items.map((i) =>
   i.kind === "external"
-    ? `<a class="nav__gh" href="${i.url}" rel="noopener">${esc(i.name)}&nbsp;&#8599;&#xFE0E;<span class="u-sr-only"> (external site)</span></a>`
+    ? `<a class="nav__gh" href="${i.url}" rel="noopener">${esc(i.name)}&nbsp;<svg class="icon" role="img" aria-label="↗︎" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg><span class="u-sr-only"> (external site)</span></a>`
     : `<a href="${i.url}">${esc(i.name)}</a>`
 ).join("\n          ");
 const renderToc = (items) =>

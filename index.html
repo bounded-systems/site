@@ -109,12 +109,12 @@
              thing on the page becomes the ugliest. The longest line here is 42
              characters, which fits a 390px viewport at the size the phone
              breakpoint sets. -->
-        <pre class="code code--hero"><span class="k">agent&nbsp;&rarr;</span> git push <span class="s">(as keeper)</span>
-&nbsp;&nbsp;<span class="ok">&#10003; pushed</span>
+        <pre class="code code--hero"><span class="k">agent&nbsp;<svg class="icon" role="img" aria-label="→" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></span> git push <span class="s">(as keeper)</span>
+&nbsp;&nbsp;<span class="ok"><svg class="icon" role="img" aria-label="✓" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg> pushed</span>
 &nbsp;&nbsp;<span class="c">keeper holds git-write &middot; signed &middot; audited</span>
 
-<span class="k">agent&nbsp;&rarr;</span> git push <span class="s">(as scout)</span>
-&nbsp;&nbsp;<span class="no">&#10007; refused</span>
+<span class="k">agent&nbsp;<svg class="icon" role="img" aria-label="→" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></span> git push <span class="s">(as scout)</span>
+&nbsp;&nbsp;<span class="no"><svg class="icon" role="img" aria-label="✗" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg> refused</span>
 &nbsp;&nbsp;<span class="c">scout holds no git-write &middot; recorded</span></pre>
         <p class="hero__lead" style="margin-bottom:0;">That's the system. The rest of this page is what's built, how far along it is, and where to look next.</p>
       </div>
@@ -132,7 +132,7 @@
           </div>
           <h3 class="proof-card__title" data-str="repo-guest-room">The runtime that scopes an agent</h3>
           <div class="proof-card__body">You hand it a named bundle of permissions. Permissions can be narrowed after that, never widened, and anything outside the bundle fails closed. Its behavior specs run as tests against the engine, so the docs can't drift from the code.</div>
-          <div class="proof-card__more">Read guest-room&nbsp;&#8599;&#xFE0E;</div>
+          <div class="proof-card__more">Read guest-room&nbsp;<svg class="icon" role="img" aria-label="↗︎" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></div>
         </a>
         <a class="card proof-card" href="https://github.com/bounded-systems/claude-box">
           <div class="proof-card__head">
@@ -140,7 +140,7 @@
           </div>
           <h3 class="proof-card__title" data-str="repo-claude-box">Claude Code running inside that scope</h3>
           <div class="proof-card__body">The agent never holds a credential. A separate daemon holds it, performs the one permitted action, and hands back only the result.</div>
-          <div class="proof-card__more">Read claude-box&nbsp;&#8599;&#xFE0E;</div>
+          <div class="proof-card__more">Read claude-box&nbsp;<svg class="icon" role="img" aria-label="↗︎" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></div>
         </a>
         <a class="card proof-card" href="https://github.com/bounded-systems/prx">
           <div class="proof-card__head">
@@ -148,7 +148,7 @@
           </div>
           <h3 class="proof-card__title" data-str="repo-prx">The pipeline</h3>
           <div class="proof-card__body">Point it at an issue ticket and it drives a scoped agent through to a merged PR, with each step attributed to a signed owner.</div>
-          <div class="proof-card__more">Read prx&nbsp;&#8599;&#xFE0E;</div>
+          <div class="proof-card__more">Read prx&nbsp;<svg class="icon" role="img" aria-label="↗︎" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></div>
         </a>
       </div>
 
@@ -213,8 +213,8 @@
         <p class="last" data-str="bio-talk">If your team is chewing on the same problem, I'd like to talk:</p>
         <div class="colophon__cta">
           <a class="btn-primary" href="mailto:hello@bounded.tools"><span data-str="contact-cta">hello@bounded.tools</span><span class="u-sr-only"> (opens your email app)</span></a>
-          <a class="btn-link" href="https://robertdelanghe.dev">robertdelanghe.dev&nbsp;&#8599;&#xFE0E;<span class="u-sr-only"> (external site)</span></a>
-          <a class="btn-link" href="https://github.com/bounded-systems">github.com/bounded-systems&nbsp;&#8599;&#xFE0E;<span class="u-sr-only"> (external site)</span></a>
+          <a class="btn-link" href="https://robertdelanghe.dev">robertdelanghe.dev&nbsp;<svg class="icon" role="img" aria-label="↗︎" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg><span class="u-sr-only"> (external site)</span></a>
+          <a class="btn-link" href="https://github.com/bounded-systems">github.com/bounded-systems&nbsp;<svg class="icon" role="img" aria-label="↗︎" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg><span class="u-sr-only"> (external site)</span></a>
         </div>
       </section>
     </div>

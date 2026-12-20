@@ -79,7 +79,7 @@ function renderNode(n) {
     `          <span class="tag">${esc(n.domain)}</span>`,
     "        </div>",
     `        <p class="node__desc">${esc(n.tagline)}</p>`,
-    used.length ? `        <p class="node__uses">uses &rarr; ${used.map(esc).join(", ")}</p>` : "",
+    used.length ? `        <p class="node__uses">uses <svg class="icon" role="img" aria-label="→" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg> ${used.map(esc).join(", ")}</p>` : "",
     "      </div>",
   ].filter(Boolean).join("\n");
 }

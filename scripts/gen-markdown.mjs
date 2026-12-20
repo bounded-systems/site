@@ -110,7 +110,13 @@ const find = (node, pred) => {
   }
   return null;
 };
-const textOf = (node) => (node.text !== undefined ? node.text : (node.children || []).map(textOf).join(""));
+// An <svg role="img" aria-label="↗"> is a drawn glyph: the label is its text, the
+// same thing a screen reader announces. Any other svg stays dropped as decorative.
+const svgLabel = (node) =>
+  node.tag === "svg" && node.attrs.role === "img" ? (node.attrs["aria-label"] || "") : null;
+const textOf = (node) => (node.text !== undefined ? node.text
+  : svgLabel(node) !== null ? svgLabel(node)
+  : (node.children || []).map(textOf).join(""));
 
 // --- HTML → Markdown ---------------------------------------------------------
 const BLOCK = new Set([
@@ -162,6 +168,7 @@ function joinChildren(children, render) {
 // Serialize inline content: text runs plus the few inline tags the site uses.
 function inline(node) {
   if (node.text !== undefined) return esc(collapse(node.text));
+  if (svgLabel(node) !== null) return esc(svgLabel(node));
   if (DROP.has(node.tag)) return "";
   const kids = () => joinChildren(node.children || [], inline);
   switch (node.tag) {
