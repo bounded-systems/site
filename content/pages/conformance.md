@@ -16,7 +16,7 @@ Two reports over one project, from opposite directions. The conformance criteria
 
 Partial conformance: automated DOM checks clean; WCAG 2.2 AA (manual audit) not supplied; OWASP ASVS Level 2 not supplied; Core Web Vitals (p75) not supplied; Baseline Widely Available not supplied; runtime reliability not supplied.
 
-15/37 criteria met · 1 unmet · 21 not assessed · Bounded Systems Web-Build Conformance Standard v1.0.0
+14/37 criteria met · 1 unmet · 22 not assessed · Bounded Systems Web-Build Conformance Standard v1.0.0
 
 ### html 2/2 met
 
@@ -224,9 +224,9 @@ reliability: 0/1 met (1 not assessed)
   
   [evidence](/#deeper)
 
-### semantic 2/5 met
+### semantic 1/5 met
 
-semantic: 2/5 met (3 not assessed)
+semantic: 1/5 met (4 not assessed)
 
 - met
   
@@ -246,13 +246,13 @@ semantic: 2/5 met (3 not assessed)
   no CommonMark report supplied
   
   [evidence](/#deeper)
-- met
+- not assessed
   
   AI-readability
   
   llms.txt convention · recommended
   
-  llms.txt present, links resolve, Markdown siblings exposed
+  no AI-readability report supplied (optional)
   
   [evidence](/llms.txt)
 - not assessed
