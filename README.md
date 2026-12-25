@@ -9,7 +9,9 @@ design system.
 
 ## How it consumes the brand
 
-`brand/` is a **git submodule** pinned to a commit of [`bounded-systems/brand`][brand].
+The brand comes from [`bounded-systems/brand`][brand], pinned in two places: the npm
+package `@bounded-systems/brand` for local work, and a flake input that the Nix build
+copies into `brand/`. There is no `brand/` folder in this repository.
 The page pulls everything visual from it — never hard-codes a brand value:
 
 ```html
@@ -42,11 +44,11 @@ npm install
 ```bash
 npm run dev      # serve at http://localhost:8080 (opens index.html directly)
 npm run build    # assemble dist/ (page + referenced brand assets) → deploy this
-npm run check    # fail if brand tokens.css drifted from tokens.json
+npm run check    # check the generated files, claims and copy
 ```
 
-`prebuild` runs `check` automatically, so a drifted token set fails the build —
-the same drift-as-CI-failure rule the project argues for.
+`prebuild` runs `check` automatically. The check that the brand's `tokens.css`
+matches `tokens.json` runs only in the Nix build.
 
 ## The capability-seam grid is generated
 
@@ -88,13 +90,14 @@ the grid always renders from the committed seed.
 
 ## Updating the brand
 
-The site moves when you bump the submodule pointer — never by editing brand
-files here:
+Bump both pins together. First change the brand `ref` in `flake.nix`, then:
 
 ```bash
-cd brand && git pull origin main && cd ..
-git add brand && git commit -m "Bump brand to <sha>"
+nix flake update brand
+npm install @bounded-systems/brand@<version>
 ```
+
+`brand-checks.yml` fails if the two pins differ.
 
 ## Deploy
 
@@ -120,9 +123,7 @@ nix develop             # shell with the pinned nodejs + wrangler
 > (Settings → Domains & Routes); DNS is already in Cloudflare.
 
 Non-Nix paths still work for local dev (`npm run dev`, `npm run build`,
-`npm run deploy`); the git submodule provides `brand/` for those. When bumping the
-brand, update both the submodule **and** `nix flake update brand` so the two pins
-stay aligned.
+`npm run deploy`); the npm package provides the brand files for those.
 
 ## Before publishing
 
