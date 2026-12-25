@@ -41,7 +41,6 @@
 /* ---------- primitives ---------- */
 .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--space-7); }
 .eyebrow { color: var(--bnd-color-ink-mono); white-space: nowrap; }   /* pairs with .bnd-text-label; no-break is presentation, not a &nbsp; in the copy */
-.eyebrow--light { color: var(--site-forest-mute); }
 /* Semantic emphasis — meaning first, rendering chosen here (not the browser default). */
 strong { font-weight: 600; }                                /* genuine importance (key claims) */
 em { font-style: normal; color: var(--bnd-color-forest); }   /* stress emphasis, not italics */
