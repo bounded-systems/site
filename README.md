@@ -32,10 +32,9 @@ from brand tokens on purpose.
 ## Setup
 
 ```bash
-git clone --recurse-submodules https://github.com/bounded-systems/bounded.tools.git
-cd bounded.tools
-# already cloned without --recurse-submodules?
-git submodule update --init --recursive
+git clone https://github.com/bounded-systems/site.git
+cd site
+npm install
 ```
 
 ## Build & preview
