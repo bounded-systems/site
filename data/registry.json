@@ -206,7 +206,7 @@
       "facet": "verb",
       "role": "transform",
       "domain": "surfaces",
-      "tagline": "Type ontology for work-unit change-detection across GH/branch/worktree/tmux/beads"
+      "tagline": "Type ontology for work-unit change-detection across GH/branch/worktree/beads"
     },
     {
       "name": "schema-gen",
