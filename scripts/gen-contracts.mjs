@@ -44,13 +44,13 @@ function renderTiles(s) {
 // (mapped, but nothing enforces it yet) — same ordering as the page's own prose.
 function renderRows(checks, declared) {
   const row = (t, badge) => `          <tr>
-            <td><code class="mono">${esc(t.type)}</code></td>
+            <th scope="row"><code class="mono">${esc(t.type)}</code></th>
             <td class="kind">${esc(t.kind)}</td>
             <td><span class="badge ${badge}">${t.result === "fail" ? "Gap" : "Enforced"}</span></td>
             <td class="muted"><small>${esc(t.summary)}</small></td>
           </tr>`;
   const declaredRow = (t) => `          <tr>
-            <td><code class="mono">${esc(t.type)}</code></td>
+            <th scope="row"><code class="mono">${esc(t.type)}</code></th>
             <td class="kind">${esc(t.kind)}</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>${esc(t.summary)}</small></td>
@@ -69,7 +69,7 @@ function renderRows(checks, declared) {
     '      <div class="grid-scroll" role="region" aria-label="Contract lattice" tabindex="0">',
     '      <table class="grid">',
     "        <thead>",
-    "          <tr><th>Contract</th><th>Kind</th><th>Grade</th><th>Governs</th></tr>",
+    "          <tr><th scope="col">Contract</th><th scope="col">Kind</th><th scope="col">Grade</th><th scope="col">Governs</th></tr>",
     "        </thead>",
     "        <tbody>",
     ...sorted.map((t) => row(t, t.result === "fail" ? "badge--gap" : "badge--pass")),
