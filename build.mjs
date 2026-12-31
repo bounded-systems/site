@@ -5,6 +5,7 @@
 import { rm, mkdir, cp, access, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { nav, renderSite, renderToc } from "./scripts/nav.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const dist = join(root, "dist");
@@ -38,22 +39,11 @@ for (const p of ["tokens/tokens.css", "css", "mark", "favicon-32.png", "lockup"]
   await cp(join(brand, p), join(dist, "brand", p), { recursive: true });
 }
 
-// Nav: render from the canonical JSON-LD source (data/nav.jsonld) so the
-// primary site nav is identical on every page and the section list can't drift.
-// site[] = separate pages/external (the <nav aria-label="Main"> landmark);
-// sections[] = in-page anchors (the home-only <nav aria-label="On this page">).
-const nav = JSON.parse(await readFile(join(root, "data", "nav.jsonld"), "utf8"));
-const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const renderSite = (items) => items.map((i) =>
-  i.kind === "external"
-    ? `<a class="nav__gh" href="${i.url}" rel="noopener">${esc(i.name)}&nbsp;&#8599;&#xFE0E;<span class="u-sr-only"> (external site)</span></a>`
-    : `<a href="${i.url}">${esc(i.name)}</a>`
-).join("\n          ");
-const renderToc = (items) =>
-  items.map((i) => `<a href="${i.url}">${esc(i.name)}</a>`).join("\n            ");
+// Nav: render from the canonical JSON-LD source (scripts/nav.mjs) so the primary
+// site nav is identical on every page and the section list can't drift.
 const siteHtml = renderSite(nav.site);
 const tocHtml = renderToc(nav.sections);
-for (const f of ["index.html", "404.html"]) {
+for (const f of ["index.html", "404.html", "map.html", "contracts.html", "ledger.html"]) {
   const p = join(dist, f);
   const html = await readFile(p, "utf8");
   await writeFile(

@@ -49,6 +49,8 @@ export const STEPS = [
     note: "prove the site is one connected page graph; emit sitegraph.json" },
   { phase: "hermetic", cmd: ["scripts/check-fragments.mjs", "dist"],
     note: "prove every internal #fragment names a real id — the graph gates above strip fragments" },
+  { phase: "hermetic", cmd: ["scripts/check-site-nav.mjs", "dist"],
+    note: "prove every page has the skip link and the Main menu from data/nav.jsonld" },
   // After check-link-graph on purpose: the link graph proves the HTML pages form
   // one connected surface, and the .md twins are the same pages in another form,
   // not new nodes in it. Safe in `hermetic` even though gen-stamp rewrites
