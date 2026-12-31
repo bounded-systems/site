@@ -69,7 +69,7 @@ function renderRows(checks, declared) {
     '      <div class="grid-scroll" role="region" aria-label="Contract lattice" tabindex="0">',
     '      <table class="grid">',
     "        <thead>",
-    "          <tr><th scope="col">Contract</th><th scope="col">Kind</th><th scope="col">Grade</th><th scope="col">Governs</th></tr>",
+    '          <tr><th scope="col">Contract</th><th scope="col">Kind</th><th scope="col">Grade</th><th scope="col">Governs</th></tr>',
     "        </thead>",
     "        <tbody>",
     ...sorted.map((t) => row(t, t.result === "fail" ? "badge--gap" : "badge--pass")),
