@@ -35,6 +35,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildConformanceReport, renderConformanceReport } from "../vendor/conformance-kit/gates/conformance-report.mjs";
 import { renderRegistry } from "./claims-registry.mjs";
+import { nav, renderSite, SKIP_LINK } from "./nav.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const dist = join(root, "dist");
@@ -134,7 +135,8 @@ const page = `<!doctype html>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
-  <nav class="nav">
+  ${SKIP_LINK}
+  <header class="nav">
     <div class="nav__inner">
       <a class="lock" href="index.html">
         <span class="mark mark--rounded" style="width:28px;height:28px;"><img src="brand/mark/mark-white.svg" width="20" height="20" alt="Bounded Systems"></span>
@@ -142,14 +144,13 @@ const page = `<!doctype html>
       </a>
       <button type="button" class="nav__burger" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu"><span></span><span></span><span></span></button>
       <div class="nav__links" id="nav-menu">
-        <a href="index.html#status">Honesty</a>
-        <a href="index.html#whats-here">Proof</a>
-        <a href="blog/">Writing</a>
-        <a class="nav__gh" href="https://github.com/bounded-systems">GitHub&nbsp;&#8599;&#xFE0E;</a>
+        <nav class="nav__site" aria-label="Main">
+          ${renderSite(nav.site)}
+        </nav>
       </div>
     </div>
-  </nav>
-  <main class="wrap conf">
+  </header>
+  <main class="wrap conf" id="main">
     <header class="conf__intro">
       <p class="bnd-text-label eyebrow"><a href="index.html#status">&larr;&nbsp;Kept honest</a></p>
       <h1>Conformance, computed against the running build</h1>

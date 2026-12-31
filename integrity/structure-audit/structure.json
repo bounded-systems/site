@@ -20,7 +20,13 @@
     "outline": "1",
     "mains": 1,
     "readerOk": null,
-    "internalLinks": []
+    "internalLinks": [
+      "/blog/",
+      "/conformance",
+      "/contracts",
+      "/ledger",
+      "/map"
+    ]
   },
   "conformance.html": {
     "h1": "Conformance, computed against the running build",
@@ -60,9 +66,14 @@
       "/#deeper",
       "/#deeper",
       "/#deeper",
+      "/blog/",
       "/claims.jsonld",
       "/claims.jsonld",
+      "/conformance",
+      "/contracts",
+      "/ledger",
       "/llms.txt",
+      "/map",
       "/provenance.json",
       "/sbom.spdx.json",
       "/site.sha256",
@@ -75,7 +86,12 @@
     "mains": 1,
     "readerOk": null,
     "internalLinks": [
-      "/"
+      "/",
+      "/blog/",
+      "/conformance",
+      "/contracts",
+      "/ledger",
+      "/map"
     ]
   },
   "index.html": {
@@ -104,7 +120,12 @@
     "readerOk": null,
     "internalLinks": [
       "/",
-      "/ledger.jsonl"
+      "/blog/",
+      "/conformance",
+      "/contracts",
+      "/ledger",
+      "/ledger.jsonl",
+      "/map"
     ]
   },
   "map.html": {
@@ -114,8 +135,13 @@
     "readerOk": null,
     "internalLinks": [
       "/",
+      "/blog/",
+      "/conformance",
       "/contracts",
-      "/ledger"
+      "/contracts",
+      "/ledger",
+      "/ledger",
+      "/map"
     ]
   }
 }

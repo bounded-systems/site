@@ -102,6 +102,21 @@ em { font-style: normal; color: var(--bnd-color-forest); }   /* stress emphasis,
 /* mobile menu control — hidden on desktop, a burger disclosure on phones.
    A real <button> disclosure (aria-expanded toggled by JS), keyboard-operable. */
 .nav__burger { display: none; }
+/* the same Main links on pages without the bar (map, contracts, ledger): one
+   wrapping row, no burger, so those pages need no script */
+.site-nav {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6);
+  max-width: 60rem; margin: 0 auto; padding: var(--space-3) 1.25rem 0;
+  font-size: 13.5px; color: var(--site-ink-2);
+}
+.site-nav a { text-decoration: none; }
+/* first focusable thing on every page; off screen until it has focus */
+.skip-link {
+  position: absolute; left: -9999px; top: 0; z-index: 1000;
+  padding: 10px 16px; border-radius: 0 0 6px 0;
+  background: var(--bnd-color-ink); color: var(--bnd-color-white);
+}
+.skip-link:focus { left: 0; }
 
 /* ---------- focus visibility (2.4.7) ---------- */
 /* A visible focus ring on every interactive element. Brand-token coloured;
