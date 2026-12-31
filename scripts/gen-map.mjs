@@ -73,10 +73,12 @@ function renderNode(n) {
   return [
     '      <div class="node">',
     '        <div class="node__head">',
-    `          <span class="node__name">${esc(n.name)}</span>`,
+    `          <h3 class="node__name">${esc(n.name)}</h3>`,
+    '          <div class="node__tags">',
     `          <span class="badge badge--${esc(n.kind)}">${esc(n.kind)}</span>`,
     `          <span class="tag">${esc(n.role)}</span>`,
     `          <span class="tag">${esc(n.domain)}</span>`,
+    "          </div>",
     "        </div>",
     `        <p class="node__desc">${esc(n.tagline)}</p>`,
     used.length ? `        <p class="node__uses">uses &rarr; ${used.map(esc).join(", ")}</p>` : "",

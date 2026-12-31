@@ -24,113 +24,191 @@ Coverage is honest, not complete: these are the published packages that declare 
 
 Every one of these is a sanctioned access point: the single place a kind of effect is allowed to happen.
 
-auth door capability auth
+### auth
+
+door capability auth
 
 Service-credential resolver (GitHub, Notion) through a single sanctioned access point
 
 uses → env
 
-bd door client beads/tasks
+### bd
+
+door client beads/tasks
 
 Typed interface to the beads CLI with policy enforcement and short-ID guards
 
 uses → env, policy, proc
 
-**door-kit door client door/protocol** — In-box door-client SDK for claude-box's capability doors, over the guest-room protocol
+### door-kit
 
-**env door capability-seam environment/config** — The one sanctioned reader of process.env, routing ambient config through capability imports
+door client door/protocol
 
-**fs door capability-seam filesystem** — Filesystem capability seam; the one allowed filesystem-access point with an injectable FileSystem
+In-box door-client SDK for claude-box's capability doors, over the guest-room protocol
 
-gh door client github
+### env
+
+door capability-seam environment/config
+
+The one sanctioned reader of process.env, routing ambient config through capability imports
+
+### fs
+
+door capability-seam filesystem
+
+Filesystem capability seam; the one allowed filesystem-access point with an injectable FileSystem
+
+### gh
+
+door client github
 
 GitHub CLI wrapper with policy enforcement, rate-limit gating, and budget audit logging
 
 uses → env, github-budget, policy, proc
 
-git door capability-seam git
+### git
+
+door capability-seam git
 
 Git CLI wrapper with policy enforcement and stale-lock recovery
 
 uses → env, fs, policy, proc
 
-github-budget door governor github/rate-limit
+### github-budget
+
+door governor github/rate-limit
 
 Rate-limit-aware gh wrapper with bucket classification, pre-call gating, and audit trail
 
 uses → audit-context, env, proc
 
-host door capability-seam host-info
+### host
+
+door capability-seam host-info
 
 The one sanctioned reader of host/OS ambient state (home dir, temp dir, hostname), routing ambient authority through capability imports
 
 uses → env
 
-proc door capability-seam process/spawn
+### proc
+
+door capability-seam process/spawn
 
 The one allowed subprocess spawn point, routing external-tool invocations through a capability
 
 uses → env, policy
 
-repo-root door resolver repo/fs
+### repo-root
+
+door resolver repo/fs
 
 Repo-root resolution capability: lazy git-based runtime root plus the eager .git-marker walk for build/codegen, the one sanctioned root-resolution point
 
 uses → proc
 
-scout door reader external-read
+### scout
+
+door reader external-read
 
 Content-addressed surface reads (file/grep/files) with anchored-chain provenance
 
 uses → anchored-chain, anchored-chain-sqlite, cas
 
-slack door reader slack/external
+### slack
+
+door reader slack/external
 
 Policy-gated, provenance-tracked Slack read surface: bounded read ops behind a swappable transport port, with keymaker-minted scoped credentials
 
 uses → anchored-chain, anchored-chain-sqlite, cas, policy
 
-**guest-room room runtime capability/model** — Guest-agnostic room+door capability runtime — the core library claude-box is built on
+### guest-room
 
-**policy room engine tool-policy/authz** — Tool-policy engine enforcing subcommand allowlists by tool, state, and role
+room runtime capability/model
 
-surface-sync room transform surfaces
+Guest-agnostic room+door capability runtime — the core library claude-box is built on
+
+### policy
+
+room engine tool-policy/authz
+
+Tool-policy engine enforcing subcommand allowlists by tool, state, and role
+
+### surface-sync
+
+room transform surfaces
 
 Type ontology for work-unit change-detection across GH/branch/worktree/tmux/beads
 
 uses → disposition
 
-**disposition guest classifier work-unit/state** — Pure classifier mapping work-unit surface state to a disposition (ok/prune/repair/review)
+### disposition
 
-**schema-gen guest generator schema/types** — Project zod schemas to explicit, fast-types-clean TypeScript (zod → JSON Schema → .d.ts)
+guest classifier work-unit/state
 
-**verbspec guest projection-engine interface/cli** — Spec-driven CLI core: author a verb once as a typed VerbSpec, project it to CLI, MCP, OpenAPI, and Anthropic tool surfaces
+Pure classifier mapping work-unit surface state to a disposition (ok/prune/repair/review)
+
+### schema-gen
+
+guest generator schema/types
+
+Project zod schemas to explicit, fast-types-clean TypeScript (zod → JSON Schema → .d.ts)
+
+### verbspec
+
+guest projection-engine interface/cli
+
+Spec-driven CLI core: author a verb once as a typed VerbSpec, project it to CLI, MCP, OpenAPI, and Anthropic tool surfaces
 
 ## Nouns — the things that hold
 
 The data the verbs run on: storage, schemas, chains, context.
 
-anchored-chain room data-structure provenance
+### anchored-chain
+
+room data-structure provenance
 
 Derivation chain with contract validation, signing, lineage tracking, and invalidation
 
 uses → cas
 
-anchored-chain-sqlite room store-impl provenance/persistence
+### anchored-chain-sqlite
+
+room store-impl provenance/persistence
 
 SQLite/Drizzle-backed implementation of the anchored-chain stores
 
 uses → anchored-chain, cas
 
-**audit-context room context audit/attribution** — Ambient runtime context for gh-call audit attribution (verb, actor, truth reason)
+### audit-context
 
-**cas room substrate content-addressing** — Content-addressable storage substrate: bytes addressed by their SHA-256 digest, with a storage-agnostic blob-store port
+room context audit/attribution
 
-**machine-schema room schema state-machine/types** — Brands, handoff envelope, and state/phase/invariant primitives for work-unit machines
+Ambient runtime context for gh-call audit attribution (verb, actor, truth reason)
 
-**ocap-provenance room contract provenance** — Capability-use provenance: a schema + SLSA mapping binding each privileged effect to a signed owner + auditable chain
+### cas
 
-**prx-config guest config-schema tui-config** — TUI configuration schema parser/emitter for L1 Claude and L2 Warp tools
+room substrate content-addressing
+
+Content-addressable storage substrate: bytes addressed by their SHA-256 digest, with a storage-agnostic blob-store port
+
+### machine-schema
+
+room schema state-machine/types
+
+Brands, handoff envelope, and state/phase/invariant primitives for work-unit machines
+
+### ocap-provenance
+
+room contract provenance
+
+Capability-use provenance: a schema + SLSA mapping binding each privileged effect to a signed owner + auditable chain
+
+### prx-config
+
+guest config-schema tui-config
+
+TUI configuration schema parser/emitter for L1 Claude and L2 Warp tools
 
 ## The capability seams
 

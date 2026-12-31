@@ -40,7 +40,8 @@
     .legend div { margin: .25rem 0; }
     .node { border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent); padding: 1rem 0; }
     .node__head { display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; }
-    .node__name { font-family: var(--bnd-font-mono, ui-monospace, monospace); font-weight: 600; }
+    .node__name { font: inherit; font-family: var(--bnd-font-mono, ui-monospace, monospace); font-weight: 600; letter-spacing: inherit; margin: 0; }
+    .node__tags { display: contents; }
     .node__desc { margin: .4rem 0 .25rem; max-width: 46rem; }
     .node__uses { font-size: .85rem; opacity: .75; font-family: var(--bnd-font-mono, ui-monospace, monospace); }
     .badge { display: inline-block; font-size: .74rem; font-weight: 600; padding: .1rem .5rem; border-radius: 1rem; white-space: nowrap; }
@@ -95,183 +96,221 @@
       <p class="atlas__intro muted">Every one of these is a sanctioned access point: the single place a kind of effect is allowed to happen.</p>
       <div class="node">
         <div class="node__head">
-          <span class="node__name">auth</span>
+          <h3 class="node__name">auth</h3>
+          <div class="node__tags">
           <span class="badge badge--door">door</span>
           <span class="tag">capability</span>
           <span class="tag">auth</span>
+          </div>
         </div>
         <p class="node__desc">Service-credential resolver (GitHub, Notion) through a single sanctioned access point</p>
         <p class="node__uses">uses &rarr; env</p>
       </div>
       <div class="node">
         <div class="node__head">
-          <span class="node__name">bd</span>
+          <h3 class="node__name">bd</h3>
+          <div class="node__tags">
           <span class="badge badge--door">door</span>
           <span class="tag">client</span>
           <span class="tag">beads/tasks</span>
+          </div>
         </div>
         <p class="node__desc">Typed interface to the beads CLI with policy enforcement and short-ID guards</p>
         <p class="node__uses">uses &rarr; env, policy, proc</p>
       </div>
       <div class="node">
         <div class="node__head">
-          <span class="node__name">door-kit</span>
+          <h3 class="node__name">door-kit</h3>
+          <div class="node__tags">
           <span class="badge badge--door">door</span>
           <span class="tag">client</span>
           <span class="tag">door/protocol</span>
+          </div>
         </div>
         <p class="node__desc">In-box door-client SDK for claude-box's capability doors, over the guest-room protocol</p>
       </div>
       <div class="node">
         <div class="node__head">
-          <span class="node__name">env</span>
+          <h3 class="node__name">env</h3>
+          <div class="node__tags">
           <span class="badge badge--door">door</span>
           <span class="tag">capability-seam</span>
           <span class="tag">environment/config</span>
+          </div>
         </div>
         <p class="node__desc">The one sanctioned reader of process.env, routing ambient config through capability imports</p>
       </div>
       <div class="node">
         <div class="node__head">
-          <span class="node__name">fs</span>
+          <h3 class="node__name">fs</h3>
+          <div class="node__tags">
           <span class="badge badge--door">door</span>
           <span class="tag">capability-seam</span>
           <span class="tag">filesystem</span>
+          </div>
         </div>
         <p class="node__desc">Filesystem capability seam; the one allowed filesystem-access point with an injectable FileSystem</p>
       </div>
       <div class="node">
         <div class="node__head">
-          <span class="node__name">gh</span>
+          <h3 class="node__name">gh</h3>
+          <div class="node__tags">
           <span class="badge badge--door">door</span>
           <span class="tag">client</span>
           <span class="tag">github</span>
+          </div>
         </div>
         <p class="node__desc">GitHub CLI wrapper with policy enforcement, rate-limit gating, and budget audit logging</p>
         <p class="node__uses">uses &rarr; env, github-budget, policy, proc</p>
       </div>
       <div class="node">
         <div class="node__head">
-          <span class="node__name">git</span>
+          <h3 class="node__name">git</h3>
+          <div class="node__tags">
           <span class="badge badge--door">door</span>
           <span class="tag">capability-seam</span>
           <span class="tag">git</span>
+          </div>
         </div>
         <p class="node__desc">Git CLI wrapper with policy enforcement and stale-lock recovery</p>
         <p class="node__uses">uses &rarr; env, fs, policy, proc</p>
       </div>
       <div class="node">
         <div class="node__head">
-          <span class="node__name">github-budget</span>
+          <h3 class="node__name">github-budget</h3>
+          <div class="node__tags">
           <span class="badge badge--door">door</span>
           <span class="tag">governor</span>
           <span class="tag">github/rate-limit</span>
+          </div>
         </div>
         <p class="node__desc">Rate-limit-aware gh wrapper with bucket classification, pre-call gating, and audit trail</p>
         <p class="node__uses">uses &rarr; audit-context, env, proc</p>
       </div>
       <div class="node">
         <div class="node__head">
-          <span class="node__name">host</span>
+          <h3 class="node__name">host</h3>
+          <div class="node__tags">
           <span class="badge badge--door">door</span>
           <span class="tag">capability-seam</span>
           <span class="tag">host-info</span>
+          </div>
         </div>
         <p class="node__desc">The one sanctioned reader of host/OS ambient state (home dir, temp dir, hostname), routing ambient authority through capability imports</p>
         <p class="node__uses">uses &rarr; env</p>
       </div>
       <div class="node">
         <div class="node__head">
-          <span class="node__name">proc</span>
+          <h3 class="node__name">proc</h3>
+          <div class="node__tags">
           <span class="badge badge--door">door</span>
           <span class="tag">capability-seam</span>
           <span class="tag">process/spawn</span>
+          </div>
         </div>
         <p class="node__desc">The one allowed subprocess spawn point, routing external-tool invocations through a capability</p>
         <p class="node__uses">uses &rarr; env, policy</p>
       </div>
       <div class="node">
         <div class="node__head">
-          <span class="node__name">repo-root</span>
+          <h3 class="node__name">repo-root</h3>
+          <div class="node__tags">
           <span class="badge badge--door">door</span>
           <span class="tag">resolver</span>
           <span class="tag">repo/fs</span>
+          </div>
         </div>
         <p class="node__desc">Repo-root resolution capability: lazy git-based runtime root plus the eager .git-marker walk for build/codegen, the one sanctioned root-resolution point</p>
         <p class="node__uses">uses &rarr; proc</p>
       </div>
       <div class="node">
         <div class="node__head">
-          <span class="node__name">scout</span>
+          <h3 class="node__name">scout</h3>
+          <div class="node__tags">
           <span class="badge badge--door">door</span>
           <span class="tag">reader</span>
           <span class="tag">external-read</span>
+          </div>
         </div>
         <p class="node__desc">Content-addressed surface reads (file/grep/files) with anchored-chain provenance</p>
         <p class="node__uses">uses &rarr; anchored-chain, anchored-chain-sqlite, cas</p>
       </div>
       <div class="node">
         <div class="node__head">
-          <span class="node__name">slack</span>
+          <h3 class="node__name">slack</h3>
+          <div class="node__tags">
           <span class="badge badge--door">door</span>
           <span class="tag">reader</span>
           <span class="tag">slack/external</span>
+          </div>
         </div>
         <p class="node__desc">Policy-gated, provenance-tracked Slack read surface: bounded read ops behind a swappable transport port, with keymaker-minted scoped credentials</p>
         <p class="node__uses">uses &rarr; anchored-chain, anchored-chain-sqlite, cas, policy</p>
       </div>
       <div class="node">
         <div class="node__head">
-          <span class="node__name">guest-room</span>
+          <h3 class="node__name">guest-room</h3>
+          <div class="node__tags">
           <span class="badge badge--room">room</span>
           <span class="tag">runtime</span>
           <span class="tag">capability/model</span>
+          </div>
         </div>
         <p class="node__desc">Guest-agnostic room+door capability runtime — the core library claude-box is built on</p>
       </div>
       <div class="node">
         <div class="node__head">
-          <span class="node__name">policy</span>
+          <h3 class="node__name">policy</h3>
+          <div class="node__tags">
           <span class="badge badge--room">room</span>
           <span class="tag">engine</span>
           <span class="tag">tool-policy/authz</span>
+          </div>
         </div>
         <p class="node__desc">Tool-policy engine enforcing subcommand allowlists by tool, state, and role</p>
       </div>
       <div class="node">
         <div class="node__head">
-          <span class="node__name">surface-sync</span>
+          <h3 class="node__name">surface-sync</h3>
+          <div class="node__tags">
           <span class="badge badge--room">room</span>
           <span class="tag">transform</span>
           <span class="tag">surfaces</span>
+          </div>
         </div>
         <p class="node__desc">Type ontology for work-unit change-detection across GH/branch/worktree/tmux/beads</p>
         <p class="node__uses">uses &rarr; disposition</p>
       </div>
       <div class="node">
         <div class="node__head">
-          <span class="node__name">disposition</span>
+          <h3 class="node__name">disposition</h3>
+          <div class="node__tags">
           <span class="badge badge--guest">guest</span>
           <span class="tag">classifier</span>
           <span class="tag">work-unit/state</span>
+          </div>
         </div>
         <p class="node__desc">Pure classifier mapping work-unit surface state to a disposition (ok/prune/repair/review)</p>
       </div>
       <div class="node">
         <div class="node__head">
-          <span class="node__name">schema-gen</span>
+          <h3 class="node__name">schema-gen</h3>
+          <div class="node__tags">
           <span class="badge badge--guest">guest</span>
           <span class="tag">generator</span>
           <span class="tag">schema/types</span>
+          </div>
         </div>
         <p class="node__desc">Project zod schemas to explicit, fast-types-clean TypeScript (zod → JSON Schema → .d.ts)</p>
       </div>
       <div class="node">
         <div class="node__head">
-          <span class="node__name">verbspec</span>
+          <h3 class="node__name">verbspec</h3>
+          <div class="node__tags">
           <span class="badge badge--guest">guest</span>
           <span class="tag">projection-engine</span>
           <span class="tag">interface/cli</span>
+          </div>
         </div>
         <p class="node__desc">Spec-driven CLI core: author a verb once as a typed VerbSpec, project it to CLI, MCP, OpenAPI, and Anthropic tool surfaces</p>
       </div>
@@ -279,66 +318,80 @@
       <p class="atlas__intro muted">The data the verbs run on: storage, schemas, chains, context.</p>
       <div class="node">
         <div class="node__head">
-          <span class="node__name">anchored-chain</span>
+          <h3 class="node__name">anchored-chain</h3>
+          <div class="node__tags">
           <span class="badge badge--room">room</span>
           <span class="tag">data-structure</span>
           <span class="tag">provenance</span>
+          </div>
         </div>
         <p class="node__desc">Derivation chain with contract validation, signing, lineage tracking, and invalidation</p>
         <p class="node__uses">uses &rarr; cas</p>
       </div>
       <div class="node">
         <div class="node__head">
-          <span class="node__name">anchored-chain-sqlite</span>
+          <h3 class="node__name">anchored-chain-sqlite</h3>
+          <div class="node__tags">
           <span class="badge badge--room">room</span>
           <span class="tag">store-impl</span>
           <span class="tag">provenance/persistence</span>
+          </div>
         </div>
         <p class="node__desc">SQLite/Drizzle-backed implementation of the anchored-chain stores</p>
         <p class="node__uses">uses &rarr; anchored-chain, cas</p>
       </div>
       <div class="node">
         <div class="node__head">
-          <span class="node__name">audit-context</span>
+          <h3 class="node__name">audit-context</h3>
+          <div class="node__tags">
           <span class="badge badge--room">room</span>
           <span class="tag">context</span>
           <span class="tag">audit/attribution</span>
+          </div>
         </div>
         <p class="node__desc">Ambient runtime context for gh-call audit attribution (verb, actor, truth reason)</p>
       </div>
       <div class="node">
         <div class="node__head">
-          <span class="node__name">cas</span>
+          <h3 class="node__name">cas</h3>
+          <div class="node__tags">
           <span class="badge badge--room">room</span>
           <span class="tag">substrate</span>
           <span class="tag">content-addressing</span>
+          </div>
         </div>
         <p class="node__desc">Content-addressable storage substrate: bytes addressed by their SHA-256 digest, with a storage-agnostic blob-store port</p>
       </div>
       <div class="node">
         <div class="node__head">
-          <span class="node__name">machine-schema</span>
+          <h3 class="node__name">machine-schema</h3>
+          <div class="node__tags">
           <span class="badge badge--room">room</span>
           <span class="tag">schema</span>
           <span class="tag">state-machine/types</span>
+          </div>
         </div>
         <p class="node__desc">Brands, handoff envelope, and state/phase/invariant primitives for work-unit machines</p>
       </div>
       <div class="node">
         <div class="node__head">
-          <span class="node__name">ocap-provenance</span>
+          <h3 class="node__name">ocap-provenance</h3>
+          <div class="node__tags">
           <span class="badge badge--room">room</span>
           <span class="tag">contract</span>
           <span class="tag">provenance</span>
+          </div>
         </div>
         <p class="node__desc">Capability-use provenance: a schema + SLSA mapping binding each privileged effect to a signed owner + auditable chain</p>
       </div>
       <div class="node">
         <div class="node__head">
-          <span class="node__name">prx-config</span>
+          <h3 class="node__name">prx-config</h3>
+          <div class="node__tags">
           <span class="badge badge--guest">guest</span>
           <span class="tag">config-schema</span>
           <span class="tag">tui-config</span>
+          </div>
         </div>
         <p class="node__desc">TUI configuration schema parser/emitter for L1 Claude and L2 Warp tools</p>
       </div>
