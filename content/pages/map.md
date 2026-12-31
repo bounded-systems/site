@@ -42,21 +42,15 @@ uses → env, policy, proc
 
 ### door-kit
 
-door client door/protocol
-
-In-box door-client SDK for claude-box's capability doors, over the guest-room protocol
+**door client door/protocol** — In-box door-client SDK for claude-box's capability doors, over the guest-room protocol
 
 ### env
 
-door capability-seam environment/config
-
-The one sanctioned reader of process.env, routing ambient config through capability imports
+**door capability-seam environment/config** — The one sanctioned reader of process.env, routing ambient config through capability imports
 
 ### fs
 
-door capability-seam filesystem
-
-Filesystem capability seam; the one allowed filesystem-access point with an injectable FileSystem
+**door capability-seam filesystem** — Filesystem capability seam; the one allowed filesystem-access point with an injectable FileSystem
 
 ### gh
 
@@ -124,15 +118,11 @@ uses → anchored-chain, anchored-chain-sqlite, cas, policy
 
 ### guest-room
 
-room runtime capability/model
-
-Guest-agnostic room+door capability runtime — the core library claude-box is built on
+**room runtime capability/model** — Guest-agnostic room+door capability runtime — the core library claude-box is built on
 
 ### policy
 
-room engine tool-policy/authz
-
-Tool-policy engine enforcing subcommand allowlists by tool, state, and role
+**room engine tool-policy/authz** — Tool-policy engine enforcing subcommand allowlists by tool, state, and role
 
 ### surface-sync
 
@@ -144,21 +134,15 @@ uses → disposition
 
 ### disposition
 
-guest classifier work-unit/state
-
-Pure classifier mapping work-unit surface state to a disposition (ok/prune/repair/review)
+**guest classifier work-unit/state** — Pure classifier mapping work-unit surface state to a disposition (ok/prune/repair/review)
 
 ### schema-gen
 
-guest generator schema/types
-
-Project zod schemas to explicit, fast-types-clean TypeScript (zod → JSON Schema → .d.ts)
+**guest generator schema/types** — Project zod schemas to explicit, fast-types-clean TypeScript (zod → JSON Schema → .d.ts)
 
 ### verbspec
 
-guest projection-engine interface/cli
-
-Spec-driven CLI core: author a verb once as a typed VerbSpec, project it to CLI, MCP, OpenAPI, and Anthropic tool surfaces
+**guest projection-engine interface/cli** — Spec-driven CLI core: author a verb once as a typed VerbSpec, project it to CLI, MCP, OpenAPI, and Anthropic tool surfaces
 
 ## Nouns — the things that hold
 
@@ -182,33 +166,23 @@ uses → anchored-chain, cas
 
 ### audit-context
 
-room context audit/attribution
-
-Ambient runtime context for gh-call audit attribution (verb, actor, truth reason)
+**room context audit/attribution** — Ambient runtime context for gh-call audit attribution (verb, actor, truth reason)
 
 ### cas
 
-room substrate content-addressing
-
-Content-addressable storage substrate: bytes addressed by their SHA-256 digest, with a storage-agnostic blob-store port
+**room substrate content-addressing** — Content-addressable storage substrate: bytes addressed by their SHA-256 digest, with a storage-agnostic blob-store port
 
 ### machine-schema
 
-room schema state-machine/types
-
-Brands, handoff envelope, and state/phase/invariant primitives for work-unit machines
+**room schema state-machine/types** — Brands, handoff envelope, and state/phase/invariant primitives for work-unit machines
 
 ### ocap-provenance
 
-room contract provenance
-
-Capability-use provenance: a schema + SLSA mapping binding each privileged effect to a signed owner + auditable chain
+**room contract provenance** — Capability-use provenance: a schema + SLSA mapping binding each privileged effect to a signed owner + auditable chain
 
 ### prx-config
 
-guest config-schema tui-config
-
-TUI configuration schema parser/emitter for L1 Claude and L2 Warp tools
+**guest config-schema tui-config** — TUI configuration schema parser/emitter for L1 Claude and L2 Warp tools
 
 ## The capability seams
 
