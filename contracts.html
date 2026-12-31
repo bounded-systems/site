@@ -44,7 +44,8 @@
     .grid-scroll:focus-visible { outline: 2px solid var(--bnd-color-forest); outline-offset: 2px; }
     table.grid { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: .95rem; }
     .grid th, .grid td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent); vertical-align: top; }
-    .grid th { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; opacity: .65; }
+    .grid thead th { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; opacity: .65; }
+    .grid tbody th { font-weight: inherit; }
     .badge { display: inline-block; font-size: .78rem; font-weight: 600; padding: .12rem .5rem; border-radius: 1rem; white-space: nowrap; }
     .badge--pass { background: color-mix(in srgb, var(--bnd-color-forest) 15%, transparent); color: var(--bnd-color-forest); }
     .badge--gap  { background: color-mix(in srgb, var(--bnd-color-clay) 13%, transparent); color: var(--bnd-color-clay); }
@@ -82,257 +83,257 @@
       <div class="grid-scroll" role="region" aria-label="Contract lattice" tabindex="0">
       <table class="grid">
         <thead>
-          <tr><th>Contract</th><th>Kind</th><th>Grade</th><th>Governs</th></tr>
+          <tr><th scope="col">Contract</th><th scope="col">Kind</th><th scope="col">Grade</th><th scope="col">Governs</th></tr>
         </thead>
         <tbody>
           <tr>
-            <td><code class="mono">concierge-wire</code></td>
+            <th scope="row"><code class="mono">concierge-wire</code></th>
             <td class="kind">wire</td>
             <td><span class="badge badge--pass">Enforced</span></td>
             <td class="muted"><small>concierged's capability-resolution RPC surface (register/resolve/keys/list/status).</small></td>
           </tr>
           <tr>
-            <td><code class="mono">descriptor-honesty</code></td>
+            <th scope="row"><code class="mono">descriptor-honesty</code></th>
             <td class="kind">provenance</td>
             <td><span class="badge badge--pass">Enforced</span></td>
             <td class="muted"><small>A repo upholding its OWN descriptor claim — every trellis.json proof claim's provenBy file exists and its git blob hash matches the pin in the generated README. A UNARY contract, verified by @bounded-systems/drift-gate's pure descriptor check (offline; the surface check needs npm and stays in per-repo CI). Wired for guest-room; other descriptor repos next.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">door-kit-mirror</code></td>
+            <th scope="row"><code class="mono">door-kit-mirror</code></th>
             <td class="kind">vendored-pin</td>
             <td><span class="badge badge--pass">Enforced</span></td>
             <td class="muted"><small>The door-kit client + runtime vendored into each door daemon — must stay byte-identical to door-kit HEAD.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">keeper-wire</code></td>
+            <th scope="row"><code class="mono">keeper-wire</code></th>
             <td class="kind">wire</td>
             <td><span class="badge badge--pass">Enforced</span></td>
             <td class="muted"><small>keeperd's git-signing RPC surface (commit/push/import-and-push/attest-launch/sign/verify/status/getPublicKey).</small></td>
           </tr>
           <tr>
-            <td><code class="mono">sanctioned-reader-seam</code></td>
+            <th scope="row"><code class="mono">sanctioned-reader-seam</code></th>
             <td class="kind">import-boundary</td>
             <td><span class="badge badge--pass">Enforced</span></td>
             <td class="muted"><small>A 'one sanctioned reader' package upholding its own seam claim (allowed imports + no ambient authority) — a UNARY contract. Wired for fs; env/host/proc/repo-root next.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">scout-wire</code></td>
+            <th scope="row"><code class="mono">scout-wire</code></th>
             <td class="kind">wire</td>
             <td><span class="badge badge--pass">Enforced</span></td>
             <td class="muted"><small>scoutd's external-read RPC surface (repo/pr/issue/fetch/download/status).</small></td>
           </tr>
           <tr>
-            <td><code class="mono">trellis-kit-lattice</code></td>
+            <th scope="row"><code class="mono">trellis-kit-lattice</code></th>
             <td class="kind">vendored-pin</td>
             <td><span class="badge badge--gap">Gap</span></td>
             <td class="muted"><small>The kit's findCycles/findMultiContractPairs vendored into trellis's check/lattice.ts — it runs `--no-remote` in a sealed derivation and cannot import the kit, so it mirrors it. Must stay equal to trellis-kit HEAD; verified by check/lattice_test.ts (drift fails CI). This is the declared cross-repo clone the overlap check (check/overlap.ts) sanctions in place of an allowlist.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">ast-git-spec</code></td>
+            <th scope="row"><code class="mono">ast-git-spec</code></th>
             <td class="kind">shared-schema</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>AST-based git clean/smudge diff+merge spec (design stage).</small></td>
           </tr>
           <tr>
-            <td><code class="mono">brand-check</code></td>
+            <th scope="row"><code class="mono">brand-check</code></th>
             <td class="kind">repo-config</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>gh-action-brand-checks — CI gate for brand-token compliance; run by fleet.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">brand-tokens</code></td>
+            <th scope="row"><code class="mono">brand-tokens</code></th>
             <td class="kind">shared-schema</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>brand's W3C design tokens + self-hosted fonts — consumed by the sites, gated by gh-action-brand-checks.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">component-a11y-spec</code></td>
+            <th scope="row"><code class="mono">component-a11y-spec</code></th>
             <td class="kind">shared-schema</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>lone's semantic/a11y blessing for DOM subtrees — the component spec baobab points at.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">conformance-standard</code></td>
+            <th scope="row"><code class="mono">conformance-standard</code></th>
             <td class="kind">repo-config</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>The org/repo conformance standard (rules + gates) repos are measured against.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">content-token-catalog</code></td>
+            <th scope="row"><code class="mono">content-token-catalog</code></th>
             <td class="kind">repo-config</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>The org-wide content-token catalog aggregated from opted-in repos' content/strings.json.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">contract-lattice-projection</code></td>
+            <th scope="row"><code class="mono">contract-lattice-projection</code></th>
             <td class="kind">provenance</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>trellis's cosign-signed status.json (the lattice projection) — consumed by the Trust Center + the bounded.tools /contracts page.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">contracts-check</code></td>
+            <th scope="row"><code class="mono">contracts-check</code></th>
             <td class="kind">repo-config</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>gh-action-contracts — CI gate for contract conformance; run by fleet.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">design-system-structure</code></td>
+            <th scope="row"><code class="mono">design-system-structure</code></th>
             <td class="kind">shared-schema</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>baobab's configurable design-system structure — the shape brand pins (no defaults).</small></td>
           </tr>
           <tr>
-            <td><code class="mono">deterministic-release</code></td>
+            <th scope="row"><code class="mono">deterministic-release</code></th>
             <td class="kind">repo-config</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>mint — deterministic, signed releases from .release/ intent files (bumps deno.json/jsr.json/package.json). Adopted by dev-contracts.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">dev-contract-schema</code></td>
+            <th scope="row"><code class="mono">dev-contract-schema</code></th>
             <td class="kind">shared-schema</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>The DevContracts Zod schemas (dev_contract/lock/token) for declarative project-config contracts — consolidated into @bounded-systems/dev-contracts.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">dns-as-code</code></td>
+            <th scope="row"><code class="mono">dns-as-code</code></th>
             <td class="kind">external-platform</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>bounded.tools DNS-as-code — reviewer-gated Cloudflare zone records, now schema-defined (deploy/dns-schema.mjs validates every state/*.dns.json).</small></td>
           </tr>
           <tr>
-            <td><code class="mono">front-desk-projects</code></td>
+            <th scope="row"><code class="mono">front-desk-projects</code></th>
             <td class="kind">external-platform</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>gh-project-room ↔ GitHub Projects v2 GraphQL (fields/views/workflows).</small></td>
           </tr>
           <tr>
-            <td><code class="mono">guest-room-protocol</code></td>
+            <th scope="row"><code class="mono">guest-room-protocol</code></th>
             <td class="kind">vendored-pin</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>The guest-room room+door wire protocol vendored into door-kit and each daemon.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">jsr-library</code></td>
+            <th scope="row"><code class="mono">jsr-library</code></th>
             <td class="kind">shared-schema</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>An extracted @bounded-systems/* library's published JSR surface — the typed contract prx consumes.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">lima-devshell-config</code></td>
+            <th scope="row"><code class="mono">lima-devshell-config</code></th>
             <td class="kind">repo-config</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>Bootstrap devshell for Lima VMs + macOS home-manager (Nix flake).</small></td>
           </tr>
           <tr>
-            <td><code class="mono">linked-data-structure</code></td>
+            <th scope="row"><code class="mono">linked-data-structure</code></th>
             <td class="kind">shared-schema</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>JSON-LD / schema.org linked-data structure over an Obsidian vault.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">mcp-tool-surface</code></td>
+            <th scope="row"><code class="mono">mcp-tool-surface</code></th>
             <td class="kind">wire</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>static-mcp's Sigstore-verified static-response MCP surface — the base site-mcp/bounded-tools-mcp implement.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">net-egress</code></td>
+            <th scope="row"><code class="mono">net-egress</code></th>
             <td class="kind">wire</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>netd's allowlist-egress surface — a CONNECT proxy, not a JSON-RPC verb (Proxy-Authorization grant).</small></td>
           </tr>
           <tr>
-            <td><code class="mono">nix-facilities</code></td>
+            <th scope="row"><code class="mono">nix-facilities</code></th>
             <td class="kind">repo-config</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>Shared Nix flakes, devshells, and build substrate for the org.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">node-uniqueness-check</code></td>
+            <th scope="row"><code class="mono">node-uniqueness-check</code></th>
             <td class="kind">repo-config</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>gh-action-node-uniqueness — CI gate asserting node/dep uniqueness; run by fleet.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">ocap-provenance-predicate</code></td>
+            <th scope="row"><code class="mono">ocap-provenance-predicate</code></th>
             <td class="kind">shared-schema</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>The in-toto SLSA predicate claude-box (producer) and keeperd (signer) both pin byte-for-byte.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">oci-dev-registry</code></td>
+            <th scope="row"><code class="mono">oci-dev-registry</code></th>
             <td class="kind">external-platform</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>Local-first OCI registry + devcontainer build system with build traceability.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">oidc-app-token-broker</code></td>
+            <th scope="row"><code class="mono">oidc-app-token-broker</code></th>
             <td class="kind">external-platform</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>cf-oidc-token-broker mints GitHub App installation tokens over Actions OIDC (the App key lives only in the broker) — consumed by gh-project-room's front-desk-sync.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">org-defaults</code></td>
+            <th scope="row"><code class="mono">org-defaults</code></th>
             <td class="kind">repo-config</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>Org-level defaults + the public profile README every bounded-systems repo inherits.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">org-quality-standard</code></td>
+            <th scope="row"><code class="mono">org-quality-standard</code></th>
             <td class="kind">repo-config</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>The reusable repo-standard workflow .github provides (security + the prose-proxy quality gates + test) — every repo that calls it runs the same org quality bar. CI-enforced via GitHub Actions; declared here (no trellis flake check yet).</small></td>
           </tr>
           <tr>
-            <td><code class="mono">peercred-helper</code></td>
+            <th scope="row"><code class="mono">peercred-helper</code></th>
             <td class="kind">shared-schema</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>SO_PEERCRED helper for launcherd (Rust) — peer-identity extraction on unix sockets.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">roundtrip-validation</code></td>
+            <th scope="row"><code class="mono">roundtrip-validation</code></th>
             <td class="kind">shared-schema</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>Parse-to-AST + regenerate-source fidelity validation (Deno + SWC).</small></td>
           </tr>
           <tr>
-            <td><code class="mono">schema-transform</code></td>
+            <th scope="row"><code class="mono">schema-transform</code></th>
             <td class="kind">shared-schema</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>Schema transformation/bridging between formats.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">seam-check-lib</code></td>
+            <th scope="row"><code class="mono">seam-check-lib</code></th>
             <td class="kind">import-boundary</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>seam-check's published seam-assertion library — repos devDep it to enforce their own import boundary in tests (door-kit, fs).</small></td>
           </tr>
           <tr>
-            <td><code class="mono">signed-static-api</code></td>
+            <th scope="row"><code class="mono">signed-static-api</code></th>
             <td class="kind">provenance</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>A site's signed, content-addressed static API — produced by the sites, verified by verify / the MCP servers.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">token-audit-toolkit</code></td>
+            <th scope="row"><code class="mono">token-audit-toolkit</code></th>
             <td class="kind">shared-schema</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>Claude Code token-usage auditor + home-manager module.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">vault-content</code></td>
+            <th scope="row"><code class="mono">vault-content</code></th>
             <td class="kind">repo-config</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>Offline Obsidian vault whose drafts become robertdelanghe.dev posts.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">verbspec-lib</code></td>
+            <th scope="row"><code class="mono">verbspec-lib</code></th>
             <td class="kind">shared-schema</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>verbspec (defineVerb/dispatch + one Zod I/O per verb, projected to CLI/MCP/OpenAPI) — the framework the wire agreements, installer, string-audit et al. import.</small></td>
           </tr>
           <tr>
-            <td><code class="mono">wasm-hook-builder</code></td>
+            <th scope="row"><code class="mono">wasm-hook-builder</code></th>
             <td class="kind">repo-config</td>
             <td><span class="badge badge--declared">Declared</span></td>
             <td class="muted"><small>Build Rust binaries into Lefthook hooks as WASM components.</small></td>
