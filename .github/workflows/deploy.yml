@@ -91,6 +91,8 @@ jobs:
             cosign sign-blob --yes --bundle dist/sbom.spdx.json.sigstore.json dist/sbom.spdx.json
             # /provenance.json (Rekor index from the bundle; OCI digest resolved at verify)
             OCI_REF="$GHCR_REPO:$short" node scripts/gen-provenance.mjs
+            # last look at the final pages: every inline script is listed in the CSP
+            node scripts/check-csp-hashes.mjs
             # pack the WHOLE dist/ (site + provenance sidecars) → one deployable artifact
             tar --sort=name --owner=0 --group=0 --numeric-owner --mtime=@0 -C dist -cf site.tar .
             gzip -n -f site.tar
