@@ -99,6 +99,14 @@ const EVIDENCE_LINKS = {
 };
 const evidenceHref = (c) => EVIDENCE_LINKS[c.id] ?? "/#deeper";
 
+// Each link names its criterion, so a list of links is not "evidence" 37 times.
+// Two criteria get a shorter name: their row already spells the full one out.
+const EVIDENCE_NAMES = {
+  "a11y.wcag22-aa-manual": "WCAG manual audit",
+  "semantic.openapi": "OpenAPI and JSON Schema",
+};
+const evidenceLabel = (c) => `evidence for ${EVIDENCE_NAMES[c.id] ?? c.label}`;
+
 const s = report.summary;
 const description =
   `bounded.tools graded against lone's web-build conformance standard: ` +
@@ -156,7 +164,7 @@ const page = `<!doctype html>
       <p class="conf__lead">Two reports over one project, from opposite directions. The conformance criteria below are <em>computed</em>: they fold the gate verdicts this build genuinely verifies through <a href="https://github.com/bounded-systems/lone"><code>lone</code></a>'s web-build conformance model, and report everything they cannot verify as <strong>not assessed</strong> — never as met. The strong WCAG&nbsp;2.2&nbsp;AA / OWASP&nbsp;ASVS claim is emitted only when every gating criterion passes, so this report can never overclaim on its own. <a href="#claims">The claims registry</a> underneath is the other half: what a person asserts about this system and grades by hand, each claim carrying its gap and a link to the code behind it.</p>
       <p class="conf__machine"><a href="api/v1/conformance.json">machine-readable report&nbsp;&#8599;&#xFE0E;</a> &middot; <a href="/claims.jsonld">claims.jsonld</a> &middot; <a href="index.html#deeper">the signed build provenance</a></p>
     </header>
-    ${renderConformanceReport(report, { evidenceHref })}
+    ${renderConformanceReport(report, { evidenceHref, evidenceLabel })}
 ${registryHtml}
   </main>
   <footer class="footer">

@@ -30,7 +30,7 @@ html: 2/2 met
   
   lone static checks clean (no findings)
   
-  [evidence](/#deeper)
+  [evidence for HTML author requirements](/#deeper)
 - met
   
   Nu HTML Checker errors
@@ -39,7 +39,7 @@ html: 2/2 met
   
   0 validator errors
   
-  [evidence](/#deeper)
+  [evidence for Nu HTML Checker errors](/#deeper)
 
 ### accessibility 4/6 met
 
@@ -53,7 +53,7 @@ accessibility: 4/6 met (2 not assessed)
   
   lone static checks clean (no findings)
   
-  [evidence](/#deeper)
+  [evidence for WAI-ARIA author requirements](/#deeper)
 - met
   
   WCAG 2.2 AA (automated subset)
@@ -62,7 +62,7 @@ accessibility: 4/6 met (2 not assessed)
   
   lone static checks clean (no findings)
   
-  [evidence](/#deeper)
+  [evidence for WCAG 2.2 AA (automated subset)](/#deeper)
 - met
   
   axe serious/critical violations
@@ -71,7 +71,7 @@ accessibility: 4/6 met (2 not assessed)
   
   0 serious/critical violations
   
-  [evidence](/#deeper)
+  [evidence for axe serious/critical violations](/#deeper)
 - not assessed
   
   WCAG 2.2 AA (manual audit)
@@ -80,7 +80,7 @@ accessibility: 4/6 met (2 not assessed)
   
   no manual WCAG 2.2 AA audit supplied
   
-  [evidence](/#deeper)
+  [evidence for WCAG manual audit](/#deeper)
 - not assessed
   
   WCAG 2.2 AAA (selected)
@@ -89,7 +89,7 @@ accessibility: 4/6 met (2 not assessed)
   
   no AAA attestation supplied (optional)
   
-  [evidence](/#deeper)
+  [evidence for WCAG 2.2 AAA (selected)](/#deeper)
 - met
   
   Agent heuristic accessibility review
@@ -98,7 +98,7 @@ accessibility: 4/6 met (2 not assessed)
   
   agent heuristic pass clean — 7 page(s), 0 warning(s). AGENT/STATIC HEURISTIC — NOT AT-user testing; a11y.wcag22-aa-manual stays not-assessed.
   
-  [evidence](/#deeper)
+  [evidence for Agent heuristic accessibility review](/#deeper)
 
 ### design 0/5 met
 
@@ -112,7 +112,7 @@ design: 0/5 met (5 not assessed)
   
   no palette-token report supplied
   
-  [evidence](/#deeper)
+  [evidence for Palette contrast (design tokens)](/#deeper)
 - not assessed
   
   Typography tokens
@@ -121,7 +121,7 @@ design: 0/5 met (5 not assessed)
   
   no typography-token report supplied
   
-  [evidence](/#deeper)
+  [evidence for Typography tokens](/#deeper)
 - not assessed
   
   Target size (interactive tokens)
@@ -130,7 +130,7 @@ design: 0/5 met (5 not assessed)
   
   no target-size report supplied
   
-  [evidence](/#deeper)
+  [evidence for Target size (interactive tokens)](/#deeper)
 - not assessed
   
   Effective contrast under opacity
@@ -139,7 +139,7 @@ design: 0/5 met (5 not assessed)
   
   no opacity-contrast report supplied
   
-  [evidence](/#deeper)
+  [evidence for Effective contrast under opacity](/#deeper)
 - not assessed
   
   Token likeness hygiene
@@ -148,7 +148,7 @@ design: 0/5 met (5 not assessed)
   
   no token-likeness report supplied
   
-  [evidence](/#deeper)
+  [evidence for Token likeness hygiene](/#deeper)
 
 ### security 1/3 met
 
@@ -162,7 +162,7 @@ security: 1/3 met (2 not assessed)
   
   no OWASP ASVS attestation supplied
   
-  [evidence](/#deeper)
+  [evidence for OWASP ASVS Level 2](/#deeper)
 - met
   
   known critical/high vulns
@@ -171,7 +171,7 @@ security: 1/3 met (2 not assessed)
   
   0 known critical/high vulns
   
-  [evidence](/#deeper)
+  [evidence for known critical/high vulns](/#deeper)
 - not assessed
   
   HSTS preload
@@ -180,7 +180,7 @@ security: 1/3 met (2 not assessed)
   
   no HSTS preload status supplied
   
-  [evidence](/#deeper)
+  [evidence for HSTS preload](/#deeper)
 
 ### performance 0/1 met
 
@@ -194,7 +194,7 @@ performance: 0/1 met (1 not assessed)
   
   no Core Web Vitals field data supplied
   
-  [evidence](/#deeper)
+  [evidence for Core Web Vitals (p75)](/#deeper)
 
 ### compatibility 0/1 met
 
@@ -208,7 +208,7 @@ compatibility: 0/1 met (1 not assessed)
   
   no Baseline result supplied
   
-  [evidence](/#deeper)
+  [evidence for Baseline Widely Available](/#deeper)
 
 ### reliability 0/1 met
 
@@ -222,7 +222,7 @@ reliability: 0/1 met (1 not assessed)
   
   no runtime reliability report supplied
   
-  [evidence](/#deeper)
+  [evidence for runtime reliability](/#deeper)
 
 ### semantic 1/5 met
 
@@ -236,7 +236,7 @@ semantic: 1/5 met (4 not assessed)
   
   JSON-LD 1.1 conforms to SHACL shapes (0 violating blocks)
   
-  [evidence](/#deeper)
+  [evidence for JSON-LD 1.1 + SHACL conformance](/#deeper)
 - not assessed
   
   CommonMark conformance
@@ -245,7 +245,7 @@ semantic: 1/5 met (4 not assessed)
   
   no CommonMark report supplied
   
-  [evidence](/#deeper)
+  [evidence for CommonMark conformance](/#deeper)
 - not assessed
   
   AI-readability
@@ -254,7 +254,7 @@ semantic: 1/5 met (4 not assessed)
   
   no AI-readability report supplied (optional)
   
-  [evidence](/llms.txt)
+  [evidence for AI-readability](/llms.txt)
 - not assessed
   
   OpenAPI 3.2 + JSON Schema 2020-12
@@ -263,7 +263,7 @@ semantic: 1/5 met (4 not assessed)
   
   no OpenAPI report supplied (only applies if an API is published)
   
-  [evidence](/#deeper)
+  [evidence for OpenAPI and JSON Schema](/#deeper)
 - not assessed
   
   Atom feed (RFC 4287)
@@ -272,7 +272,7 @@ semantic: 1/5 met (4 not assessed)
   
   no feed report supplied (optional)
   
-  [evidence](/#deeper)
+  [evidence for Atom feed (RFC 4287)](/#deeper)
 
 ### seo 1/1 met
 
@@ -286,7 +286,7 @@ seo: 1/1 met
   
   canonical/titles/robots/sitemap clean, 0 broken internal links
   
-  [evidence](/sitemap.xml)
+  [evidence for Technical SEO](/sitemap.xml)
 
 ### integrity 4/9 met
 
@@ -300,7 +300,7 @@ integrity: 4/9 met (5 not assessed)
   
   no SLSA/in-toto provenance supplied
   
-  [evidence](/#deeper)
+  [evidence for SLSA provenance + in-toto](/#deeper)
 - met
   
   Reproducible build
@@ -309,7 +309,7 @@ integrity: 4/9 met (5 not assessed)
   
   build is byte-reproducible
   
-  [evidence](/#deeper)
+  [evidence for Reproducible build](/#deeper)
 - met
   
   SPDX SBOM
@@ -318,7 +318,7 @@ integrity: 4/9 met (5 not assessed)
   
   SPDX SBOM present, valid, complete, and signed
   
-  [evidence](/sbom.spdx.json)
+  [evidence for SPDX SBOM](/sbom.spdx.json)
 - met
   
   Content digests (RFC 9530)
@@ -327,7 +327,7 @@ integrity: 4/9 met (5 not assessed)
   
   Repr-Digest headers present (RFC 9530)
   
-  [evidence](/provenance.json)
+  [evidence for Content digests (RFC 9530)](/provenance.json)
 - met
   
   Signed release manifest
@@ -336,7 +336,7 @@ integrity: 4/9 met (5 not assessed)
   
   release manifest present and signed
   
-  [evidence](/site.sha256)
+  [evidence for Signed release manifest](/site.sha256)
 - not assessed
   
   IPFS CID recorded
@@ -345,7 +345,7 @@ integrity: 4/9 met (5 not assessed)
   
   no IPFS CID report supplied (optional)
   
-  [evidence](/#deeper)
+  [evidence for IPFS CID recorded](/#deeper)
 - not assessed
   
   HTTP correctness (RFC 9110)
@@ -354,7 +354,7 @@ integrity: 4/9 met (5 not assessed)
   
   no RFC 9110 HTTP report supplied (optional)
   
-  [evidence](/#deeper)
+  [evidence for HTTP correctness (RFC 9110)](/#deeper)
 - not assessed
   
   OpenSSF Scorecard
@@ -363,7 +363,7 @@ integrity: 4/9 met (5 not assessed)
   
   no OpenSSF Scorecard result supplied
   
-  [evidence](/#deeper)
+  [evidence for OpenSSF Scorecard](/#deeper)
 - not assessed
   
   SLSA build level
@@ -372,7 +372,7 @@ integrity: 4/9 met (5 not assessed)
   
   no SLSA build level supplied
   
-  [evidence](/#deeper)
+  [evidence for SLSA build level](/#deeper)
 
 ### cognitive 1/3 met
 
@@ -386,7 +386,7 @@ cognitive: 1/3 met (1 unmet, 1 not assessed)
   
   lone static checks clean (no findings)
   
-  [evidence](/#deeper)
+  [evidence for Interface-complexity budget (W3C COGA-derived)](/#deeper)
 - unmet
   
   COGA Obj-5: Focus budget (attention proxy)
@@ -395,7 +395,7 @@ cognitive: 1/3 met (1 unmet, 1 not assessed)
   
   not-yet-met: readingGrade threshold exceeded, avgSentenceLength threshold exceeded, jargonDensity threshold exceeded. AGENT/STATIC PROXY for COGA Obj-5 — NOT COGA usability testing with cognitive disabilities. Do NOT mass-rewrite content — editorial is the maintainer's call; gate reports honestly.
   
-  [evidence](/#deeper)
+  [evidence for COGA Obj-5: Focus budget (attention proxy)](/#deeper)
 - not assessed
   
   COGA usability testing
@@ -404,7 +404,7 @@ cognitive: 1/3 met (1 unmet, 1 not assessed)
   
   no COGA usability testing supplied (optional)
   
-  [evidence](/#deeper)
+  [evidence for COGA usability testing](/#deeper)
 
 ## The claims registry
 
