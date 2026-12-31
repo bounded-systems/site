@@ -529,5 +529,5 @@ em { font-style: normal; color: var(--bnd-color-forest); }   /* stress emphasis,
 .ck-criterion__label { font-size: 15px; color: var(--bnd-color-ink); font-weight: 600; }
 .ck-criterion__standard { font-family: var(--bnd-font-mono); font-size: 11px; color: var(--bnd-color-ink-mono); }
 .ck-criterion__detail { font-size: 13px; color: var(--bnd-color-ink-soft); line-height: 1.5; max-width: 60ch; }
-.ck-criterion__evidence { font-family: var(--bnd-font-mono); font-size: 11px; color: var(--bnd-color-forest); text-decoration: none; border-bottom: 1px solid var(--bnd-color-forest-soft); }
+.ck-criterion__evidence { grid-column: 2; justify-self: start; font-family: var(--bnd-font-mono); font-size: 11px; color: var(--bnd-color-forest); text-decoration: none; border-bottom: 1px solid var(--bnd-color-forest-soft); }
 .ck-criterion__evidence:hover { border-color: var(--bnd-color-forest); }
