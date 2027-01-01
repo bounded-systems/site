@@ -32,6 +32,12 @@ async function walk(dir) {
   return out;
 }
 
+// The claims graph names its nodes and its vocabulary under these two prefixes. They
+// are JSON-LD identifiers, not pages, so in .jsonld files they are not probed. Every
+// other address there is, and so is any href a reader can click, these included.
+const identifierPrefixes = ["https://bounded.tools/claims#", "https://bounded.tools/ns/claims#"];
+const isIdentifier = (u) => identifierPrefixes.some((p) => u.startsWith(p));
+
 // rel → Set of external links found on it (for reporting where a dead link lives)
 const where = new Map();
 for (const abs of await walk(dist)) {
@@ -41,6 +47,7 @@ for (const abs of await walk(dist)) {
   const pattern = abs.endsWith(".jsonld") ? /"(https?:\/\/[^"]+)"/g : /href="(https?:\/\/[^"]+)"/g;
   for (const m of html.matchAll(pattern)) {
     const u = m[1].replace(/&amp;/g, "&");
+    if (abs.endsWith(".jsonld") && isIdentifier(u)) continue;
     if (!where.has(u)) where.set(u, new Set());
     where.get(u).add(rel);
   }
